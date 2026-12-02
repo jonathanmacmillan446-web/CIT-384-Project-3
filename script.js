@@ -275,13 +275,13 @@ function showStatsTable() {
 // ---------- 2. Messages the browser logs on its own ----------
 
 // "Find Lost Toy" button -> 404 network error.
-// createElement (Week 11) makes a new img element. Giving it a src makes the
-// browser request that file right away, even before the img is on the page.
-// images/toy-fish.png does not exist, so the server answers 404 (Not Found).
+// createElement (Week 11) makes a new img element. setAttribute (Week 11) gives it
+// a src, which makes the browser request that file right away, even before the img
+// is on the page. images/toy-fish.png does not exist, so the server answers 404.
 function findLostToy() {
   var toy = document.createElement("img");
-  toy.src = "images/toy-fish.png";
-  toy.alt = "Jim's squeaky toy fish";
+  toy.setAttribute("src", "images/toy-fish.png");
+  toy.setAttribute("alt", "Jim's squeaky toy fish");
   petSays("Where did my toy fish go? (Check the Console)");
 }
 
@@ -300,8 +300,8 @@ function showFavoriteToy() {
 // (shown at the Verbose log level).
 function brushTeeth() {
   var teethBrushed = 0;
-  var start = new Date().getTime();
-  while (new Date().getTime() - start < 300) {
+  var start = new Date(); // new Date() from Week 9; subtracting two dates gives milliseconds
+  while (new Date() - start < 300) {
     teethBrushed++;
   }
   console.log("Brushed " + teethBrushed + " of " + pet_info.name + "'s teeth.");
